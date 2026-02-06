@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* PDF page styling */
+.react-pdf__Page__canvas {
+  margin: 0 auto;
+  display: block;
+}
+
+.react-pdf__Page {
+  margin-bottom: 10px;
+}
+
+/* MathJax content styling */
+.math-content {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.math-content p {
+  margin-bottom: 1em;
+}
+
+/* Smooth fade-in for MathJax rendered content */
+.math-preview {
+  animation: mathjax-fade-in 0.15s ease-out;
+}
+
+@keyframes mathjax-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Custom scrollbar for both panels */
+.scroll-panel::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scroll-panel::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.scroll-panel::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.scroll-panel::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* Highlight animation for navigated card */
+@keyframes highlight-flash {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: rgba(59, 130, 246, 0.1); }
+}
+
+.highlight-flash {
+  animation: highlight-flash 0.6s ease-in-out 3;
+}
+
+/* Border highlight for scrolled-to parent card */
+.highlight-border {
+  outline: 3px solid rgba(156, 163, 175, 0.5);
+  outline-offset: 2px;
+  border-radius: 8px;
+  transition: outline 0.3s ease-out;
+}
+
+/* Highlight for selected text in markdown view */
+.markdown-highlight {
+  background-color: rgba(255, 237, 127, 0.4);
+  border-radius: 2px;
+  padding: 1px 0;
+}
